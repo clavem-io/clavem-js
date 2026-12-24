@@ -1,0 +1,856 @@
+{
+  "activate_ok": {
+    "status": 200,
+    "body": {
+      "activated": true,
+      "error": null,
+      "license_key": {
+        "id": 4501,
+        "status": "active",
+        "key": "ABCDE-FGHJK-MNPQR-STVWX-YZ012",
+        "activation_limit": 3,
+        "activation_usage": 1,
+        "created_at": "2026-12-01T09:30:00.000Z",
+        "expires_at": null,
+        "test_mode": false,
+        "plan": null,
+        "entitlements": {},
+        "metadata": {
+          "team": "Design"
+        },
+        "updates_until": "2027-12-01T09:30:00.000Z"
+      },
+      "instance": {
+        "id": "fixture-instance-1",
+        "name": "Ada's MacBook Pro",
+        "created_at": "2026-12-14T12:00:00.000Z"
+      },
+      "meta": {
+        "store_id": 12,
+        "order_id": 2201,
+        "order_item_id": 4501,
+        "product_id": 75,
+        "product_name": "Inkwell",
+        "variant_id": 75,
+        "variant_name": "Default",
+        "customer_id": 3301,
+        "customer_name": "Ada Buyer",
+        "customer_email": "ada@example.com"
+      },
+      "token": "$token:active"
+    }
+  },
+  "activate_limit": {
+    "status": 400,
+    "body": {
+      "activated": false,
+      "code": "device_limit",
+      "error": "This license key has reached the activation limit.",
+      "license_key": {
+        "id": 4501,
+        "status": "active",
+        "key": "ABCDE-FGHJK-MNPQR-STVWX-YZ012",
+        "activation_limit": 3,
+        "activation_usage": 3,
+        "created_at": "2026-12-01T09:30:00.000Z",
+        "expires_at": null,
+        "test_mode": false,
+        "plan": null,
+        "entitlements": {},
+        "metadata": {
+          "team": "Design"
+        },
+        "updates_until": "2027-12-01T09:30:00.000Z"
+      },
+      "meta": {
+        "store_id": 12,
+        "order_id": 2201,
+        "order_item_id": 4501,
+        "product_id": 75,
+        "product_name": "Inkwell",
+        "variant_id": 75,
+        "variant_name": "Default",
+        "customer_id": 3301,
+        "customer_name": "Ada Buyer",
+        "customer_email": "ada@example.com"
+      }
+    }
+  },
+  "activate_limit_old_server": {
+    "status": 400,
+    "body": {
+      "activated": false,
+      "error": "This license key has reached the activation limit.",
+      "license_key": {
+        "id": 4501,
+        "status": "active",
+        "key": "ABCDE-FGHJK-MNPQR-STVWX-YZ012",
+        "activation_limit": 3,
+        "activation_usage": 3,
+        "created_at": "2026-12-01T09:30:00.000Z",
+        "expires_at": null,
+        "test_mode": false,
+        "plan": null,
+        "entitlements": {},
+        "metadata": {
+          "team": "Design"
+        },
+        "updates_until": "2027-12-01T09:30:00.000Z"
+      },
+      "meta": {
+        "store_id": 12,
+        "order_id": 2201,
+        "order_item_id": 4501,
+        "product_id": 75,
+        "product_name": "Inkwell",
+        "variant_id": 75,
+        "variant_name": "Default",
+        "customer_id": 3301,
+        "customer_name": "Ada Buyer",
+        "customer_email": "ada@example.com"
+      }
+    }
+  },
+  "activate_seats_full": {
+    "status": 409,
+    "body": {
+      "activated": false,
+      "code": "seats_full",
+      "error": "All seats of this license key are in use. Close the app on another computer and try again.",
+      "seats": 5,
+      "seats_in_use": 5
+    }
+  },
+  "activate_expired": {
+    "status": 400,
+    "body": {
+      "activated": false,
+      "error": "This license key has expired.",
+      "license_key": {
+        "id": 4501,
+        "status": "expired",
+        "key": "ABCDE-FGHJK-MNPQR-STVWX-YZ012",
+        "activation_limit": 3,
+        "activation_usage": 1,
+        "created_at": "2025-12-12T12:00:00.000Z",
+        "expires_at": "2026-12-12T12:00:00.000Z",
+        "test_mode": false,
+        "plan": null,
+        "entitlements": {},
+        "metadata": {
+          "team": "Design"
+        },
+        "updates_until": null
+      },
+      "meta": {
+        "store_id": 12,
+        "order_id": 2201,
+        "order_item_id": 4501,
+        "product_id": 75,
+        "product_name": "Inkwell",
+        "variant_id": 75,
+        "variant_name": "Default",
+        "customer_id": 3301,
+        "customer_name": "Ada Buyer",
+        "customer_email": "ada@example.com"
+      }
+    }
+  },
+  "activate_disabled": {
+    "status": 400,
+    "body": {
+      "activated": false,
+      "error": "This license key has been disabled.",
+      "license_key": {
+        "id": 4501,
+        "status": "disabled",
+        "key": "ABCDE-FGHJK-MNPQR-STVWX-YZ012",
+        "activation_limit": 3,
+        "activation_usage": 1,
+        "created_at": "2026-12-01T09:30:00.000Z",
+        "expires_at": null,
+        "test_mode": false,
+        "plan": null,
+        "entitlements": {},
+        "metadata": {
+          "team": "Design"
+        },
+        "updates_until": "2027-12-01T09:30:00.000Z"
+      },
+      "meta": {
+        "store_id": 12,
+        "order_id": 2201,
+        "order_item_id": 4501,
+        "product_id": 75,
+        "product_name": "Inkwell",
+        "variant_id": 75,
+        "variant_name": "Default",
+        "customer_id": 3301,
+        "customer_name": "Ada Buyer",
+        "customer_email": "ada@example.com"
+      }
+    }
+  },
+  "activate_not_found": {
+    "status": 404,
+    "body": {
+      "activated": false,
+      "error": "license_key not found."
+    }
+  },
+  "activate_test": {
+    "status": 200,
+    "body": {
+      "activated": true,
+      "error": null,
+      "license_key": {
+        "id": 4501,
+        "status": "active",
+        "key": "ABCDE-FGHJK-MNPQR-STVWX-YZ012",
+        "activation_limit": 3,
+        "activation_usage": 1,
+        "created_at": "2026-12-14T12:00:00.000Z",
+        "expires_at": "2026-12-21T12:00:00.000Z",
+        "test_mode": true,
+        "plan": null,
+        "entitlements": {},
+        "metadata": {
+          "team": "Design"
+        },
+        "updates_until": "2027-12-14T12:00:00.000Z"
+      },
+      "instance": {
+        "id": "fixture-instance-1",
+        "name": "Ada's MacBook Pro",
+        "created_at": "2026-12-14T12:00:00.000Z"
+      },
+      "meta": {
+        "store_id": 12,
+        "order_id": 2201,
+        "order_item_id": 4501,
+        "product_id": 75,
+        "product_name": "Inkwell",
+        "variant_id": 75,
+        "variant_name": "Default",
+        "customer_id": 3301,
+        "customer_name": "Ada Buyer",
+        "customer_email": "ada@example.com"
+      },
+      "token": "$token:test"
+    }
+  },
+  "validate_valid": {
+    "status": 200,
+    "body": {
+      "valid": true,
+      "error": null,
+      "license_key": {
+        "id": 4501,
+        "status": "active",
+        "key": "ABCDE-FGHJK-MNPQR-STVWX-YZ012",
+        "activation_limit": 3,
+        "activation_usage": 1,
+        "created_at": "2026-12-01T09:30:00.000Z",
+        "expires_at": null,
+        "test_mode": false,
+        "plan": null,
+        "entitlements": {},
+        "metadata": {
+          "team": "Design"
+        },
+        "updates_until": "2027-12-01T09:30:00.000Z"
+      },
+      "instance": {
+        "id": "fixture-instance-1",
+        "name": "Ada's MacBook Pro",
+        "created_at": "2026-12-14T12:00:00.000Z"
+      },
+      "meta": {
+        "store_id": 12,
+        "order_id": 2201,
+        "order_item_id": 4501,
+        "product_id": 75,
+        "product_name": "Inkwell",
+        "variant_id": 75,
+        "variant_name": "Default",
+        "customer_id": 3301,
+        "customer_name": "Ada Buyer",
+        "customer_email": "ada@example.com"
+      },
+      "token": "$token:active"
+    }
+  },
+  "validate_expired": {
+    "status": 200,
+    "body": {
+      "valid": false,
+      "error": "This license key has expired.",
+      "license_key": {
+        "id": 4501,
+        "status": "expired",
+        "key": "ABCDE-FGHJK-MNPQR-STVWX-YZ012",
+        "activation_limit": 3,
+        "activation_usage": 1,
+        "created_at": "2025-12-12T12:00:00.000Z",
+        "expires_at": "2026-12-12T12:00:00.000Z",
+        "test_mode": false,
+        "plan": null,
+        "entitlements": {},
+        "metadata": {
+          "team": "Design"
+        },
+        "updates_until": null
+      },
+      "instance": {
+        "id": "fixture-instance-1",
+        "name": "Ada's MacBook Pro",
+        "created_at": "2025-12-12T12:05:00.000Z"
+      },
+      "meta": {
+        "store_id": 12,
+        "order_id": 2201,
+        "order_item_id": 4501,
+        "product_id": 75,
+        "product_name": "Inkwell",
+        "variant_id": 75,
+        "variant_name": "Default",
+        "customer_id": 3301,
+        "customer_name": "Ada Buyer",
+        "customer_email": "ada@example.com"
+      },
+      "token": "$token:expired"
+    }
+  },
+  "validate_disabled": {
+    "status": 200,
+    "body": {
+      "valid": false,
+      "error": "This license key has been disabled.",
+      "license_key": {
+        "id": 4501,
+        "status": "disabled",
+        "key": "ABCDE-FGHJK-MNPQR-STVWX-YZ012",
+        "activation_limit": 3,
+        "activation_usage": 1,
+        "created_at": "2026-12-01T09:30:00.000Z",
+        "expires_at": null,
+        "test_mode": false,
+        "plan": null,
+        "entitlements": {},
+        "metadata": {
+          "team": "Design"
+        },
+        "updates_until": "2027-12-01T09:30:00.000Z"
+      },
+      "instance": {
+        "id": "fixture-instance-1",
+        "name": "Ada's MacBook Pro",
+        "created_at": "2026-12-01T09:35:00.000Z"
+      },
+      "meta": {
+        "store_id": 12,
+        "order_id": 2201,
+        "order_item_id": 4501,
+        "product_id": 75,
+        "product_name": "Inkwell",
+        "variant_id": 75,
+        "variant_name": "Default",
+        "customer_id": 3301,
+        "customer_name": "Ada Buyer",
+        "customer_email": "ada@example.com"
+      },
+      "token": "$token:disabled"
+    }
+  },
+  "validate_sandbox_full": {
+    "status": 200,
+    "body": {
+      "valid": false,
+      "code": "sandbox_full",
+      "error": "This sandbox is over its 100 licenses, and this one is beyond them. Disable some, or reset the sandbox.",
+      "license_key": {
+        "id": 4501,
+        "status": "active",
+        "key": "ABCDE-FGHJK-MNPQR-STVWX-YZ012",
+        "activation_limit": 3,
+        "activation_usage": 1,
+        "created_at": "2026-12-14T12:00:00.000Z",
+        "expires_at": "2026-12-21T12:00:00.000Z",
+        "test_mode": true,
+        "plan": null,
+        "entitlements": {},
+        "metadata": {
+          "team": "Design"
+        },
+        "updates_until": "2027-12-14T12:00:00.000Z"
+      },
+      "instance": {
+        "id": "fixture-instance-1",
+        "name": "Ada's MacBook Pro",
+        "created_at": "2026-12-14T12:00:00.000Z"
+      },
+      "meta": {
+        "store_id": 12,
+        "order_id": null,
+        "order_item_id": 4501,
+        "product_id": 75,
+        "product_name": "Inkwell",
+        "variant_id": 75,
+        "variant_name": "Default",
+        "customer_id": 3301,
+        "customer_name": "Ada Buyer",
+        "customer_email": "ada@example.com"
+      },
+      "token": "$token:test"
+    }
+  },
+  "validate_revoked": {
+    "status": 200,
+    "body": {
+      "valid": false,
+      "code": "assignment_revoked",
+      "error": "This key was removed from the license. Ask the person who manages your license for a new key.",
+      "license_key": {
+        "id": 4501,
+        "status": "disabled",
+        "key": "ABCDE-FGHJK-MNPQR-STVWX-YZ012",
+        "activation_limit": 2,
+        "activation_usage": 0,
+        "created_at": "2026-12-01T09:30:00.000Z",
+        "expires_at": null,
+        "test_mode": false,
+        "plan": null,
+        "entitlements": {},
+        "updates_until": "2027-12-01T09:30:00.000Z",
+        "license_type": "named",
+        "seats": 5,
+        "seats_assigned": 1
+      },
+      "assignment": {
+        "id": 5102,
+        "email": "anna@example.com",
+        "name": "Anna Meier",
+        "status": "revoked"
+      },
+      "instance": null,
+      "meta": {
+        "store_id": 12,
+        "order_id": 2201,
+        "order_item_id": 4501,
+        "product_id": 75,
+        "product_name": "Inkwell",
+        "variant_id": 75,
+        "variant_name": "Default",
+        "customer_id": 3301,
+        "customer_name": "Anna Meier",
+        "customer_email": "anna@example.com"
+      },
+      "token": "$token:disabled"
+    }
+  },
+  "validate_not_found": {
+    "status": 404,
+    "body": {
+      "valid": false,
+      "error": "license_key not found."
+    }
+  },
+  "validate_instance_not_found": {
+    "status": 404,
+    "body": {
+      "valid": false,
+      "error": "instance_id not found.",
+      "license_key": {
+        "id": 4501,
+        "status": "inactive",
+        "key": "ABCDE-FGHJK-MNPQR-STVWX-YZ012",
+        "activation_limit": 3,
+        "activation_usage": 0,
+        "created_at": "2026-12-01T09:30:00.000Z",
+        "expires_at": null,
+        "test_mode": false,
+        "plan": null,
+        "entitlements": {},
+        "metadata": {
+          "team": "Design"
+        },
+        "updates_until": "2027-12-01T09:30:00.000Z"
+      },
+      "instance": null,
+      "meta": {
+        "store_id": 12,
+        "order_id": 2201,
+        "order_item_id": 4501,
+        "product_id": 75,
+        "product_name": "Inkwell",
+        "variant_id": 75,
+        "variant_name": "Default",
+        "customer_id": 3301,
+        "customer_name": "Ada Buyer",
+        "customer_email": "ada@example.com"
+      }
+    }
+  },
+  "deactivate_ok": {
+    "status": 200,
+    "body": {
+      "deactivated": true,
+      "error": null,
+      "license_key": {
+        "id": 4501,
+        "status": "inactive",
+        "key": "ABCDE-FGHJK-MNPQR-STVWX-YZ012",
+        "activation_limit": 3,
+        "activation_usage": 0,
+        "created_at": "2026-12-01T09:30:00.000Z",
+        "expires_at": null,
+        "test_mode": false,
+        "plan": null,
+        "entitlements": {},
+        "metadata": {
+          "team": "Design"
+        },
+        "updates_until": "2027-12-01T09:30:00.000Z"
+      },
+      "meta": {
+        "store_id": 12,
+        "order_id": 2201,
+        "order_item_id": 4501,
+        "product_id": 75,
+        "product_name": "Inkwell",
+        "variant_id": 75,
+        "variant_name": "Default",
+        "customer_id": 3301,
+        "customer_name": "Ada Buyer",
+        "customer_email": "ada@example.com"
+      }
+    }
+  },
+  "deactivate_not_found": {
+    "status": 404,
+    "body": {
+      "deactivated": false,
+      "error": "license_key not found."
+    }
+  },
+  "trial_started": {
+    "status": 201,
+    "body": {
+      "activated": true,
+      "error": null,
+      "license_key": {
+        "id": 4501,
+        "status": "active",
+        "key": "ABCDE-FGHJK-MNPQR-STVWX-YZ012",
+        "activation_limit": 1,
+        "activation_usage": 1,
+        "created_at": "2026-12-14T12:00:00.000Z",
+        "expires_at": "2026-12-28T12:00:00.000Z",
+        "test_mode": false,
+        "plan": null,
+        "entitlements": {},
+        "updates_until": null,
+        "trial": {
+          "ends_at": "2026-12-28T12:00:00.000Z",
+          "days_left": 14,
+          "buy_url": "https://example.com/buy"
+        }
+      },
+      "instance": {
+        "id": "fixture-instance-1",
+        "name": "Ada's MacBook Pro",
+        "created_at": "2026-12-14T12:00:00.000Z"
+      },
+      "meta": {
+        "store_id": 12,
+        "order_id": null,
+        "order_item_id": 4501,
+        "product_id": 75,
+        "product_name": "Inkwell",
+        "variant_id": 75,
+        "variant_name": "Default",
+        "customer_id": null,
+        "customer_name": null,
+        "customer_email": null
+      },
+      "token": "$token:trial"
+    }
+  },
+  "trial_resumed": {
+    "status": 200,
+    "body": {
+      "activated": true,
+      "error": null,
+      "license_key": {
+        "id": 4501,
+        "status": "active",
+        "key": "ABCDE-FGHJK-MNPQR-STVWX-YZ012",
+        "activation_limit": 1,
+        "activation_usage": 1,
+        "created_at": "2026-12-14T12:00:00.000Z",
+        "expires_at": "2026-12-28T12:00:00.000Z",
+        "test_mode": false,
+        "plan": null,
+        "entitlements": {},
+        "updates_until": null,
+        "trial": {
+          "ends_at": "2026-12-28T12:00:00.000Z",
+          "days_left": 14,
+          "buy_url": "https://example.com/buy"
+        }
+      },
+      "instance": {
+        "id": "fixture-instance-1",
+        "name": "Ada's MacBook Pro",
+        "created_at": "2026-12-14T12:00:00.000Z"
+      },
+      "meta": {
+        "store_id": 12,
+        "order_id": null,
+        "order_item_id": 4501,
+        "product_id": 75,
+        "product_name": "Inkwell",
+        "variant_id": 75,
+        "variant_name": "Default",
+        "customer_id": null,
+        "customer_name": null,
+        "customer_email": null
+      },
+      "token": "$token:trial"
+    }
+  },
+  "trial_ended": {
+    "status": 200,
+    "body": {
+      "activated": false,
+      "error": "This license key has expired.",
+      "license_key": {
+        "id": 4501,
+        "status": "expired",
+        "key": "ABCDE-FGHJK-MNPQR-STVWX-YZ012",
+        "activation_limit": 1,
+        "activation_usage": 1,
+        "created_at": "2026-11-28T12:00:00.000Z",
+        "expires_at": "2026-12-12T12:00:00.000Z",
+        "test_mode": false,
+        "plan": null,
+        "entitlements": {},
+        "updates_until": null,
+        "trial": {
+          "ends_at": "2026-12-12T12:00:00.000Z",
+          "days_left": 0,
+          "buy_url": "https://example.com/buy"
+        }
+      },
+      "instance": null,
+      "meta": {
+        "store_id": 12,
+        "order_id": null,
+        "order_item_id": 4501,
+        "product_id": 75,
+        "product_name": "Inkwell",
+        "variant_id": 75,
+        "variant_name": "Default",
+        "customer_id": null,
+        "customer_name": null,
+        "customer_email": null
+      },
+      "token": "$token:expired"
+    }
+  },
+  "trial_email_required": {
+    "status": 422,
+    "body": {
+      "activated": false,
+      "error": "email is required to start a trial of this product."
+    }
+  },
+  "trial_email_used": {
+    "status": 409,
+    "body": {
+      "activated": false,
+      "error": "A trial was already started with this email address."
+    }
+  },
+  "trial_unavailable": {
+    "status": 404,
+    "body": {
+      "activated": false,
+      "error": "Trials are not available for this product."
+    }
+  },
+  "trial_limit": {
+    "status": 429,
+    "body": {
+      "activated": false,
+      "error": "This store has reached the limit of running trials. Try again later.",
+      "code": "trial_limit"
+    }
+  },
+  "heartbeat_ok": {
+    "status": 200,
+    "body": {
+      "renewed": true,
+      "error": null,
+      "seat": {
+        "lease_expires_at": "2026-12-14T12:15:00.000Z",
+        "heartbeat_seconds": 300,
+        "borrowed_until": null
+      },
+      "license_key": {
+        "id": 4501,
+        "status": "active",
+        "key": "ABCDE-FGHJK-MNPQR-STVWX-YZ012",
+        "activation_limit": 5,
+        "activation_usage": 1,
+        "created_at": "2026-12-01T09:30:00.000Z",
+        "expires_at": null,
+        "test_mode": false,
+        "plan": null,
+        "entitlements": {},
+        "updates_until": "2027-12-01T09:30:00.000Z",
+        "license_type": "floating",
+        "seats": 5,
+        "seats_in_use": 1,
+        "seats_borrowed": 0
+      },
+      "instance": {
+        "id": "fixture-instance-1",
+        "name": "Ada's MacBook Pro",
+        "created_at": "2026-12-14T11:40:00.000Z"
+      },
+      "meta": {
+        "store_id": 12,
+        "order_id": 2201,
+        "order_item_id": 4501,
+        "product_id": 75,
+        "product_name": "Inkwell",
+        "variant_id": 75,
+        "variant_name": "Default",
+        "customer_id": 3301,
+        "customer_name": "Ada Buyer",
+        "customer_email": "ada@example.com"
+      },
+      "token": "$token:floating"
+    }
+  },
+  "heartbeat_instance_not_found": {
+    "status": 404,
+    "body": {
+      "renewed": false,
+      "code": "instance_not_found",
+      "error": "instance_id not found.",
+      "license_key": {
+        "id": 4501,
+        "status": "inactive",
+        "key": "ABCDE-FGHJK-MNPQR-STVWX-YZ012",
+        "activation_limit": 5,
+        "activation_usage": 0,
+        "created_at": "2026-12-01T09:30:00.000Z",
+        "expires_at": null,
+        "test_mode": false,
+        "plan": null,
+        "entitlements": {},
+        "updates_until": "2027-12-01T09:30:00.000Z",
+        "license_type": "floating",
+        "seats": 5,
+        "seats_in_use": 0,
+        "seats_borrowed": 0
+      },
+      "instance": null,
+      "meta": {
+        "store_id": 12,
+        "order_id": 2201,
+        "order_item_id": 4501,
+        "product_id": 75,
+        "product_name": "Inkwell",
+        "variant_id": 75,
+        "variant_name": "Default",
+        "customer_id": 3301,
+        "customer_name": "Ada Buyer",
+        "customer_email": "ada@example.com"
+      }
+    }
+  },
+  "borrow_ok": {
+    "status": 200,
+    "body": {
+      "borrowed": true,
+      "error": null,
+      "seat": {
+        "lease_expires_at": "2026-12-14T20:00:00.000Z",
+        "heartbeat_seconds": 300,
+        "borrowed_until": "2026-12-14T20:00:00.000Z"
+      },
+      "license_key": {
+        "id": 4501,
+        "status": "active",
+        "key": "ABCDE-FGHJK-MNPQR-STVWX-YZ012",
+        "activation_limit": 5,
+        "activation_usage": 1,
+        "created_at": "2026-12-01T09:30:00.000Z",
+        "expires_at": null,
+        "test_mode": false,
+        "plan": null,
+        "entitlements": {},
+        "updates_until": "2027-12-01T09:30:00.000Z",
+        "license_type": "floating",
+        "seats": 5,
+        "seats_in_use": 1,
+        "seats_borrowed": 1
+      },
+      "instance": {
+        "id": "fixture-instance-1",
+        "name": "Ada's MacBook Pro",
+        "created_at": "2026-12-14T11:40:00.000Z"
+      },
+      "meta": {
+        "store_id": 12,
+        "order_id": 2201,
+        "order_item_id": 4501,
+        "product_id": 75,
+        "product_name": "Inkwell",
+        "variant_id": 75,
+        "variant_name": "Default",
+        "customer_id": 3301,
+        "customer_name": "Ada Buyer",
+        "customer_email": "ada@example.com"
+      },
+      "token": "$token:borrowed"
+    }
+  },
+  "borrow_disabled": {
+    "status": 403,
+    "body": {
+      "borrowed": false,
+      "code": "borrow_disabled",
+      "error": "This product does not allow borrowing a seat for offline use."
+    }
+  },
+  "addon_checkout_ok": {
+    "status": 200,
+    "body": {
+      "url": "https://checkout.stripe.com/c/pay/cs_live_a1b2c3d4e5f6g7h8"
+    }
+  },
+  "rate_limited": {
+    "status": 429,
+    "headers": {
+      "Retry-After": "60"
+    },
+    "body": {
+      "activated": false,
+      "error": "Too many requests. Try again in a minute."
+    }
+  },
+  "unavailable": {
+    "status": 503,
+    "headers": {
+      "Retry-After": "5"
+    },
+    "body": {
+      "activated": false,
+      "error": "The license service is temporarily unavailable."
+    }
+  }
+}

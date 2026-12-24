@@ -1,0 +1,92 @@
+# Publishes @clavem-io/sdk when a version tag is pushed. npm trusts this file by its name (trusted publishing),
+# so there is no npm token anywhere, and renaming the file breaks the release.
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+permissions: {}
+
+jobs:
+  # Runs the tests, and with them the code of every development dependency. Nothing from this machine is published.
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm run smoke
+
+  # Builds the package on a machine of its own, where nothing but the TypeScript compiler runs. No right to publish.
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: node scripts/check-release.mjs "$GITHUB_REF_NAME"
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: |
+          mkdir package
+          npm pack --json --ignore-scripts --pack-destination package > pack.json
+          node scripts/check-release.mjs "$GITHUB_REF_NAME" pack.json
+          sha256sum package/*.tgz
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: package
+          path: package/*.tgz
+          if-no-files-found: error
+
+  # Waits for the owner's approval of the environment, then publishes exactly the checked file.
+  publish:
+    needs: [test, build]
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: package
+          path: package
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      # A last look at the file itself: the right name and version, no dependency, nothing that runs on install.
+      - run: |
+          sha256sum package/*.tgz
+          tar -xzOf package/*.tgz package/package.json | node -e '
+            const p = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
+            const unwanted = ["dependencies", "optionalDependencies", "peerDependencies", "bundleDependencies", "bundledDependencies", "publishConfig"]
+              .filter((name) => p[name])
+              .concat(["preinstall", "install", "postinstall"].filter((name) => p.scripts && p.scripts[name]));
+            if (p.name !== "@clavem-io/sdk" || "v" + p.version !== process.env.GITHUB_REF_NAME || unwanted.length > 0) {
+              console.error("refused:", p.name, p.version, unwanted.join(", "));
+              process.exit(1);
+            }
+            console.log("ok:", p.name, p.version);
+          '
+      - run: npm publish ./package/*.tgz --provenance --access public
